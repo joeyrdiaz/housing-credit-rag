@@ -1,0 +1,6 @@
+# Optional local models: dense retrieval (all-MiniLM-L6-v2) and the flan-t5-base generator.
+# CPU wheels; about 1 GB of models are downloaded once from Hugging Face. No key, no cost.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1
+sentence-transformers==3.3.1
+transformers==4.46.3

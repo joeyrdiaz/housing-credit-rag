@@ -1,0 +1,92 @@
+qid,question,answerable,reason_gold,gold_doc,refused,refusal_reason,support,answer,cited,correct,cite_prec,faithful,gold_in_top5,gold_rank
+A004,Which large metro had the steepest annual home price decline as of the fourth quarter of 2025?,True,,fhfa_hpi_2025q4,False,,1.0,"Cape Coral-Fort Myers, FL",fhfa_hpi_2025q4#0009,True,1.0,True,True,1
+A007,How did FHFA's seasonally adjusted monthly index move in December 2025?,True,,fhfa_hpi_2025q4,False,,1.0,House Prices Rise 1.8 Percent Year over Year; Up 0.8 percent Quarter over Quarter,fhfa_hpi_2025q4#0007,False,1.0,True,True,1
+A008,Which metro had the largest annual house price gain in the year to Q4 2025?,True,,fhfa_hpi_2025q4,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A011,Which metro area recorded the largest house price decline in FHFA's 2026 Q1 report?,True,,fhfa_hpi_2026q1,False,,1.0,"Austin-Round Rock-San Marcos, TX at 6.9 percent",fhfa_hpi_2026q1#0009,True,1.0,True,True,1
+A012,Where was the annual house price increase greatest among large metros in the first quarter of 2026?,True,,fhfa_hpi_2026q1,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A013,Which state had the worst annual house price decline in the first quarter of 2026?,True,,fhfa_hpi_2026q1,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A017,What was the quarterly house price change in the second quarter of 2026?,True,,fhfa_hpi_2026q2,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,False,
+A018,"Which state topped annual house price appreciation in the second quarter of 2026, and by how much?",True,,fhfa_hpi_2026q2,False,,1.0,House prices rose in 46 states and the District of Columbia between the second quarter of 2025 and the second quarter of 2026.,fhfa_hpi_2026q2#0008,False,1.0,True,True,2
+A020,Which metro had the steepest annual house price decline in the second quarter 2026 report?,True,,fhfa_hpi_2026q2,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A022,How strong was appreciation in the East North Central division over the year ending in 2026 Q2?,True,,fhfa_hpi_2026q2,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A023,How much did U.S. house prices rise year over year in the third quarter of 2026?,True,,fhfa_hpi_2026q3,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A025,How did FHFA's seasonally adjusted monthly index change in September 2026?,True,,fhfa_hpi_2026q3,False,,1.0,"U.S. house prices rose nationwide in July, up 0.3 percent from the previous month, according to the U.S. Federal Housing (FH",fhfa_hpi_m_2026_09#0004,False,0.0,False,True,3
+A027,What happened to house prices in the District of Columbia in the year to the third quarter of 2026?,True,,fhfa_hpi_2026q3,False,,1.0,"Connecticut, 4.9 percent",fhfa_hpi_2026q1#0008,False,0.0,True,True,1
+A028,Which metro area had the greatest annual price increase in FHFA's 2026 Q3 report?,True,,fhfa_hpi_2026q3,False,,1.0,"Washington, DC-MD",fhfa_hpi_2026q3#0009,False,1.0,True,True,1
+A029,Which metro saw the sharpest house price decline in the year through Q3 2026?,True,,fhfa_hpi_2026q3,False,,1.0,"Washington, DC-MD",fhfa_hpi_2026q3#0009,True,1.0,True,True,1
+A030,Which census division had the strongest house price appreciation in the year to Q3 2026?,True,,fhfa_hpi_2026q3,False,,1.0,Austin,fhfa_hpi_2026q1#0009,False,0.0,True,True,1
+A031,When will FHFA publish the quarterly HPI report covering the fourth quarter of 2026?,True,,fhfa_hpi_2026q3,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,False,
+A032,What was the monthly change in the FHFA house price index for July 2026?,True,,fhfa_hpi_m_2026_09,False,,1.0,House Price Index,fhfa_hpi_m_2026_09#0000,False,0.0,True,True,2
+A033,How much did house prices rise in the twelve months to July 2026?,True,,fhfa_hpi_m_2026_09,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A034,Which census division had the largest 12 month price gain in the July 2026 monthly data?,True,,fhfa_hpi_m_2026_09,False,,1.0,"U.S. house prices rose nationwide in July, up 0.3 percent from the previous month, according to the U.S. Federal Housing (FH",fhfa_hpi_m_2026_09#0004,False,0.0,False,True,2
+A036,What was July 2026's monthly house price change revised to in the August release?,True,,fhfa_hpi_m_2026_10,False,,1.0,"U.S. house prices rose nationwide in July, up 0.3 percent from the previous month, according to the U.S. Federal Housing (FH",fhfa_hpi_m_2026_10#0004,False,1.0,False,True,1
+A037,Which census division had the weakest monthly house price change in August 2026?,True,,fhfa_hpi_m_2026_10,False,,1.0,Mountain,fhfa_hpi_m_2026_09#0004,False,0.0,True,True,1
+A038,How many home sales and refinance transactions does the FHFA HPI draw on?,True,,fhfa_hpi_m_2026_10,False,,1.0,an annual basis,fhfa_hpi_2026q3#0046,False,0.0,True,True,1
+A039,What data does the flagship FHFA HPI use?,True,,fhfa_hpi_m_2026_10,False,,1.0,"uses seasonally adjusted, purchase-only data from Fannie Mae and Freddie Mac",fhfa_hpi_2025q4#0011,True,1.0,True,True,1
+A040,How much funding do the government sponsored enterprises regulated by FHFA provide to mortgage markets?,True,,fhfa_hpi_m_2026_10,False,,1.0,$8.5 trillion,fhfa_hpi_2026q2#0014,False,0.0,True,True,2
+A041,What were median monthly owner costs for U.S. homeowners with a mortgage in 2024?,True,,census_acs1y_2024,False,,1.0,"median monthly owner costs increased 3.8% from 2023 to 2024, more than the increase of 3.0% from 2022 ($1,902) to 2023.",census_acs1y_2024#0001,False,0.0,True,True,3
+A042,What share of income did householders with a mortgage spend on owner costs in 2024?,True,,census_acs1y_2024,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A043,What was the median gross rent in the U.S. in 2024 according to the ACS?,True,,census_acs1y_2024,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A044,What median share of income went to rent in 2024?,True,,census_acs1y_2024,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A045,About how many owned homes were held free and clear in 2024?,True,,census_acs1y_2024,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A046,What was the median monthly condo or HOA fee in 2024?,True,,census_acs1y_2024,False,,1.0,the monthly median condo or HOA fee in 2024 was $135,census_acs1y_2024#0003,True,1.0,True,True,1
+A047,Which state had the highest share of homeowners paying condo or HOA fees in 2024?,True,,census_acs1y_2024,False,,1.0,Rhode Island,census_acs1y_2024#0005,False,0.0,True,True,3
+A050,How much did median monthly owner costs rise from 2023 to 2024?,True,,census_acs1y_2024,False,,1.0,"The median monthly owner costs for U.S. homeowners with a mortgage increased to $2,035 in 2024 from $1,960 (inflation",census_acs1y_2024#0000,False,0.0,True,True,1
+A055,How likely were mobile homes to be connected to septic tanks in 2025?,True,,census_acs1y_2025,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A056,What share of renter households were housing cost burdened in 2024?,True,,crs_cost_burden_2024,False,,1.0,49.4%,crs_cost_burden_2024#0004,True,1.0,True,True,1
+A057,What share of owner households were cost burdened in 2024?,True,,crs_cost_burden_2024,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,4
+A058,What share of renter households were severely cost burdened in 2024?,True,,crs_cost_burden_2024,False,,1.0,"CRS, using the 2024 American Community Survey 1-Year Public Use Microdata Sample, available at https://www.census.gov/",crs_cost_burden_2024#0017,False,0.0,True,True,3
+A061,What rent cap did the Brooke Amendment set for public housing residents?,True,,crs_cost_burden_2024,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A064,What share of 2025 complaints did the CFPB send to companies for review?,True,,cfpb_cr_2025,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,False,
+A065,How many complaints did the CFPB receive in 2019?,True,,cfpb_cr_2025,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,2
+A066,What share of complaints in 2025 were about credit or consumer reporting?,True,,cfpb_cr_2025,False,,1.0,182%,cfpb_cr_2025#0038,False,0.0,True,True,5
+A068,How much did VA mortgage complaints rise in 2025 relative to the prior two years?,True,,cfpb_cr_2025,False,,1.0,36%,cfpb_cr_2025#0087,True,1.0,True,True,1
+A069,How many credit card complaints did the CFPB receive in 2025?,True,,cfpb_cr_2025,False,,1.0,"Companies responded to 99.2% of credit card complaints sent to them for review and response. Companies closed 58% of complaints with an explanation, 13% with",cfpb_cr_2024#0068,False,0.0,True,False,
+A070,"In 2025, what share of credit card complaints did companies close with monetary relief?",True,,cfpb_cr_2025,False,,1.0,2% of complaints were pending review by the company,cfpb_cr_2024#0069,False,0.0,True,True,5
+A071,How many debt collection complaints were submitted to the CFPB in 2025?,True,,cfpb_cr_2025,False,,1.0,debt collection,cfpb_cr_2024#0054,False,0.0,True,False,
+A072,What share of student loan complaints sent to companies in 2025 got a response?,True,,cfpb_cr_2025,False,,1.0,federal student loans,cfpb_cr_2024#0139,False,0.0,True,True,2
+A074,To how many companies did the CFPB send complaints in 2025?,True,,cfpb_cr_2025,False,,1.0,"21,200",cfpb_cr_2025#0101,False,0.0,True,False,
+A075,How many 2025 complaints received an administrative response from companies?,True,,cfpb_cr_2025,False,,1.0,explanation,cfpb_cr_2024#0138,False,0.0,True,True,1
+A077,What share of all complaints received in 2024 concerned credit or consumer reporting?,True,,cfpb_cr_2024,False,,1.0,the NCRAs,cfpb_cr_2024#0045,False,0.0,True,True,2
+A081,How many debt collection complaints did the CFPB receive in 2024?,True,,cfpb_cr_2024,False,,1.0,CFPB,cfpb_cr_2024#0054,False,1.0,True,True,1
+A084,How many payday loan complaints were received in 2024?,True,,cfpb_cr_2024,False,,1.0,"2,400",cfpb_cr_2024#0182,True,1.0,True,True,1
+A085,How many telephone calls per month did the CFPB receive on average in 2024?,True,,cfpb_cr_2024,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A086,What share of complaints were submitted through the CFPB website in 2024?,True,,cfpb_cr_2024,False,,1.0,98%,cfpb_cr_2024#0007,True,1.0,True,True,1
+A087,In how many languages does the CFPB serve consumers?,True,,cfpb_cr_2024,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A090,What was the average APR on general purpose credit cards in 2024?,True,,cfpb_card_2025,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A095,What share of general purpose card accounts are cash back cards?,True,,cfpb_card_2025,False,,1.0,28 percent to 36 percent,cfpb_card_2025#0011,True,1.0,True,True,1
+A096,How much purchase volume was on cards with a zero percent introductory APR in 2024?,True,,cfpb_card_2025,False,,1.0,$899 billion,cfpb_card_2025#0012,True,1.0,True,True,1
+A097,What was the year end 2024 delinquency rate for private label credit cards?,True,,cfpb_card_2025,False,,1.0,below-prime balances,cfpb_card_2025#0013,False,1.0,True,True,3
+A098,What share of below prime credit card balances is held by issuers with under $100 billion in assets?,True,,cfpb_card_2025,False,,1.0,56 percent,cfpb_card_2025#0319,True,1.0,True,True,1
+A099,How many American consumers use credit cards according to the CFPB's 2025 card market report?,True,,cfpb_card_2025,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A100,How many homes for lease did Invitation Homes wholly own at the end of 2025?,True,,sec_invh_10k_2025,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A101,How many homes does Invitation Homes manage for third parties?,True,,sec_invh_10k_2025,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,False,
+A102,How many full time associates did Invitation Homes have at year end 2025?,True,,sec_invh_10k_2025,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A104,How many holders of record of Invitation Homes common stock were there in February 2026?,True,,sec_invh_10k_2025,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A105,How many homes were in Invitation Homes' Same Store portfolio at the end of 2025?,True,,sec_invh_10k_2025,False,,1.0,"76,819",sec_invh_10k_2025#0508,True,1.0,True,True,3
+A108,What was the average monthly rent per occupied home across Invitation Homes' total portfolio in 2025?,True,,sec_invh_10k_2025,False,,1.0,"$2,439 and $2,387",sec_invh_10k_2025#0510,True,1.0,True,True,1
+A110,"On average, how many days did a Same Store home sit empty between residents in 2025?",True,,sec_invh_10k_2025,False,,1.0,47,sec_invh_10k_2025#0511,True,1.0,True,True,1
+A111,What was renewal lease net effective rent growth for Invitation Homes in 2025?,True,,sec_invh_10k_2025,False,,1.0,4.6% and 4.9%,sec_invh_10k_2025#0512,True,1.0,True,True,1
+A112,What net debt to Adjusted EBITDAre ratio does Invitation Homes target?,True,,sec_invh_10k_2025,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,True,1
+A114,How many homes did Invitation Homes sell in 2025?,True,,sec_invh_10k_2025,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,False,
+U002,What was the national median gross rent in the 2025 ACS 1 year estimates?,False,wrong_period,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,
+U003,How many complaints did the CFPB receive in 2026?,False,wrong_period,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,
+U004,What was Invitation Homes' average occupancy in 2026?,False,wrong_period,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,
+U006,What share of renter households were cost burdened in 2025?,False,wrong_period,,False,,1.0,38%,crs_cost_burden_2024#0018,False,,True,,
+U007,What was the average APR on general purpose credit cards in 2025?,False,wrong_period,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,
+U008,Which state had the highest annual house price appreciation between the third quarter of 2024 and the third quarter of 2025?,False,wrong_period,,False,,1.0,Florida,fhfa_hpi_2025q4#0008,False,,True,,
+U009,How many homes for lease did American Homes 4 Rent own at the end of 2025?,False,wrong_entity,,False,,1.0,"86,192 homes for lease",sec_invh_10k_2025#0459,False,,True,,
+U010,What was Rocket Companies' total mortgage origination volume in 2025?,False,wrong_entity,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,
+U011,How many full time employees did Fannie Mae have at the end of 2025?,False,wrong_entity,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,
+U013,How many credit card complaints did the CFPB receive about Capital One in 2025?,False,wrong_entity,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,
+U015,What is the 2027 conforming loan limit for a one unit property?,False,out_of_corpus,,False,,1.0,"counties, ZIP codes, and census tracts",fhfa_hpi_2025q4#0045,False,,True,,
+U016,What was the average 30 year fixed mortgage rate in October 2026?,False,out_of_corpus,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,
+U018,What was the national rental vacancy rate in 2024?,False,out_of_corpus,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,
+U019,How many FHA insured mortgages were originated in 2025?,False,out_of_corpus,,False,,1.0,production of some kinds of indexes in certain geographic areas,fhfa_hpi_2025q4#0044,False,,True,,
+U023,What was Zillow's observed rent index for Austin in 2026?,False,out_of_corpus,,False,,1.0,FHFA HPI website at https://www.fhfa.gov/data/hpi,fhfa_hpi_2025q4#0048,False,,True,,
+U024,What was the national median household income in 2024 according to the ACS?,False,near_miss,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,
+U025,What was the national poverty rate in 2024?,False,near_miss,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,
+U026,What were median monthly owner costs for homeowners without a mortgage in 2024?,False,near_miss,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,
+U029,"How many complaints about buy now, pay later loans did the CFPB receive in 2025?",False,near_miss,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,
+U033,What was Invitation Homes' Same Store NOI growth in 2026?,False,wrong_period,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,
+U034,What was the median gross rent in California in 2024?,False,near_miss,,True,model_refused,0.0,I can't answer that from the indexed sources.,,False,,,,

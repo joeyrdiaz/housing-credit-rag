@@ -1,0 +1,11 @@
+# raw downloads and full text derived from them are never committed
+data/raw/
+data/processed/
+*.npy
+*.pdf
+# env and caches
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/

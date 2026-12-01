@@ -1,0 +1,48 @@
+{
+  "questions": 151,
+  "avg_input_tokens": 1025,
+  "output_tokens_assumed": 80,
+  "total_input_tokens": 154843,
+  "rows": [
+    {
+      "model": "OpenAI gpt-5-mini",
+      "input_per_m": 0.25,
+      "output_per_m": 2.0,
+      "usd_per_eval_run": 0.0629,
+      "usd_per_1000_questions": 0.416,
+      "source": "developers.openai.com/api/docs/pricing"
+    },
+    {
+      "model": "OpenAI gpt-6-luna",
+      "input_per_m": 0.1,
+      "output_per_m": 0.5,
+      "usd_per_eval_run": 0.0215,
+      "usd_per_1000_questions": 0.143,
+      "source": "developers.openai.com/api/docs/pricing"
+    },
+    {
+      "model": "OpenAI gpt-6.1-terra",
+      "input_per_m": 1.0,
+      "output_per_m": 5.0,
+      "usd_per_eval_run": 0.2152,
+      "usd_per_1000_questions": 1.425,
+      "source": "developers.openai.com/api/docs/pricing"
+    },
+    {
+      "model": "Anthropic Claude Haiku 5.5",
+      "input_per_m": 0.1,
+      "output_per_m": 0.5,
+      "usd_per_eval_run": 0.0215,
+      "usd_per_1000_questions": 0.143,
+      "source": "platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "model": "Google Gemini 2.5 Flash-Lite",
+      "input_per_m": 0.1,
+      "output_per_m": 0.4,
+      "usd_per_eval_run": 0.0203,
+      "usd_per_1000_questions": 0.135,
+      "source": "ai.google.dev pricing, via search"
+    }
+  ]
+}

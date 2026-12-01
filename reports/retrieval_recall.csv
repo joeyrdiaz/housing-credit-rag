@@ -1,0 +1,17 @@
+retriever,title_header,split,recall@1,recall@3,recall@5,recall@10
+bm25,True,dev,0.4783,0.6739,0.8043,0.8913
+tfidf,True,dev,0.3696,0.6087,0.7174,0.8696
+dense,True,dev,0.3696,0.6522,0.7391,0.8696
+hybrid,True,dev,0.6522,0.8043,0.8478,0.9348
+bm25,True,test,0.6,0.8,0.8571,0.9
+tfidf,True,test,0.4714,0.7143,0.8,0.8714
+dense,True,test,0.4,0.7143,0.7857,0.9
+hybrid,True,test,0.6286,0.8429,0.8571,0.9
+bm25,False,dev,0.587,0.7391,0.8478,0.9348
+tfidf,False,dev,0.4348,0.6522,0.7391,0.8261
+dense,False,dev,0.4348,0.7609,0.8043,0.8913
+hybrid,False,dev,0.6087,0.8043,0.8696,0.9565
+bm25,False,test,0.6571,0.8429,0.8857,0.9
+tfidf,False,test,0.5143,0.8143,0.8429,0.9
+dense,False,test,0.4143,0.6143,0.7429,0.8571
+hybrid,False,test,0.5429,0.8429,0.8857,0.9286
