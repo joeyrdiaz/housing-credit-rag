@@ -6,10 +6,10 @@
 
 ## Bottom line
 
-* On 91 held out questions, the assistant answers **63%** correctly with a supporting citation (95% CI 0.51 to 0.74 for answer accuracy), cites a passage containing the gold span **74%** of the time, refuses **62%** of unanswerable questions, and wrongly refuses only **1%** of answerable ones. End to end accuracy is **0.63** (95% CI 0.53 to 0.73), against 0.55 for a plain BM25 plus threshold baseline.
-* **Retrieval is not the bottleneck.** The gold passage is in the top five for 89% of answerable test questions. Half of all failures (17 of 34) happen after a correct retrieval, when the reader picks the wrong sentence.
+* On 91 held out questions, the assistant answers **63%** correctly with a supporting citation (95% CI 0.51 to 0.74 for answer accuracy), cites a passage containing the gold span **76%** of the time, refuses **71%** of unanswerable questions, and wrongly refuses **4%** of answerable ones. End to end accuracy is **0.65** (95% CI 0.55 to 0.75), against 0.55 for a plain BM25 plus threshold baseline.
+* **Retrieval is not the bottleneck.** The gold passage is in the top five for 89% of answerable test questions. More than half of all failures (17 of 32) happen after a correct retrieval, when the reader picks the wrong sentence.
 * **The dangerous failure is the near miss, not the hallucination.** Answers are verbatim sentences, so faithfulness is 1.00, yet the system still answered 4 of 5 near miss questions with a true, cited sentence about the wrong scope: the District of Columbia's median income for a question about the national median, a state poverty range for a question about the national rate. Out of corpus questions were refused 5 of 5 times.
-* **A rule beat a model on refusals.** Requiring the question's year, quarter, month, and names to appear in the cited passage raised correct refusals from 0.43 to 0.62 and cut false refusals from 0.06 to 0.01. Swapping BM25 for hybrid BM25 plus dense retrieval did not improve end to end accuracy on test (0.59).
+* **A rule beat a model on refusals.** Requiring the question's year, quarter, month, and names to appear in the cited passage raised correct refusals from 0.43 to 0.62 and cut false refusals from 0.06 to 0.01. Matching period anchors against each passage's reporting period, and ignoring publication stamp dates, then raised correct refusals to 0.71 and wrong period refusals from 4 of 7 to 6 of 7, at the cost of false refusals rising from 1 to 3 of 70 answerable questions. Swapping BM25 for hybrid BM25 plus dense retrieval did not improve end to end accuracy on test (0.60).
 
 ![Where the system fails](reports/figures/error_analysis.png)
 
@@ -32,37 +32,38 @@ Housing and credit questions are full of near duplicates: four FHFA quarterly re
 
 | Test split | Answer accuracy | Citation precision | Correct refusals | False refusals | End to end |
 |---|---|---|---|---|---|
-| Main system | 0.63 | 0.74 | 0.62 | 0.01 | 0.63 |
+| Main system | 0.63 | 0.76 | 0.71 | 0.04 | 0.65 |
 | BM25 with threshold only (baseline) | 0.60 | 0.68 | 0.38 | 0.07 | 0.55 |
 | Main without anchor check | 0.59 | 0.73 | 0.43 | 0.06 | 0.55 |
-| Main with hybrid retrieval | 0.63 | 0.74 | 0.48 | 0.00 | 0.59 |
+| Main with hybrid retrieval | 0.61 | 0.74 | 0.57 | 0.01 | 0.60 |
 | Local generator, flan-t5-base | 0.23 | 0.52 | 0.71 | 0.40 | 0.34 |
 
-## Error analysis (test split, 34 failures)
+## Error analysis (test split, 32 failures)
 
 | Failure | Count | Typical example |
 |---|---|---|
 | Gold passage retrieved, wrong sentence chosen | 17 | "Which metro had the steepest decline as of Q4 2025?" answered with "House prices rose in 66 of the 100 largest metropolitan areas", a neighboring sentence in the right passage |
-| Gold passage not retrieved | 8 | "How many credit card complaints did the CFPB receive in 2025?" answered with the 2024 report's 92,100 |
+| Gold passage not retrieved | 8 (6 answered, 2 refused) | "How many credit card complaints did the CFPB receive in 2025?" was answered with the 2024 report's 92,100 before the period fix and is now refused |
 | Unanswerable question answered: near miss | 4 | National median household income answered with the DC figure; national poverty rate answered with the range across states |
-| Unanswerable question answered: wrong period | 3 | "How many complaints did the CFPB receive in 2026?" answered from a 2025 report, because "As of March 2, 2026" satisfied the year check |
+| Unanswerable question answered: wrong period | 1 | "Which state had the highest annual house price appreciation between the third quarter of 2024 and the third quarter of 2025?" answered from the 2025 Q4 report, because "third" and "2025" each appear there separately. Before the period fix there were 3, including "How many complaints did the CFPB receive in 2026?", which matched "As of March 2, 2026" in a 2025 report |
 | Unanswerable question answered: wrong entity | 1 | Capital One complaint count answered with a footnote citing a Capital One card agreement |
-| Answerable question refused | 1 | The Brooke Amendment's 25% rent cap, retrieved at rank 1 but scored under the threshold |
+| Answerable question refused | 3 | The Brooke Amendment's 25% rent cap, retrieved at rank 1 but scored under the threshold; two 2025 CFPB questions whose gold passage was not retrieved, which were answered wrongly from the 2024 report before the period fix |
 
 Three patterns explain most of this:
 
 1. **Template collisions.** FHFA reports put the state, metro, and division findings in adjacent sentences with almost the same words. The reader matches "metro" and "decline" and lands one sentence early. Entity type matching (a "which metro" question needs a place name in the answer) is the next fix.
-2. **Dates are not periods.** Years in questions match publication and data currency dates. Storing each passage's reporting period as metadata and filtering on it would close most wrong period errors, including the 2024 versus 2025 CFPB confusion.
+2. **Dates are not periods, and periods are pairs.** Each passage now carries its document's reporting period as metadata, and publication stamp dates no longer count as periods, which fixed the 2026 CFPB question and the 2024 versus 2025 card report confusion. The remaining wrong period miss treats "third" and "2025" as separate anchors, so a quarter and its year need to be matched as a pair.
 3. **Scope words are cheap to miss.** "National", "without a mortgage", and "Texas" carry the meaning of a near miss question but little IDF weight. A scope check (geography and population qualifiers must match) is the analogue of the anchor check for near misses.
 
 The local generator illustrates the faithfulness trap. Its token level faithfulness is 0.94, but it answered 6 of 21 unanswerable test questions, each time with words copied from the context, for example "86,192 homes for lease" for a question about American Homes 4 Rent. A faithfulness metric that only checks the answer against its citation would have scored that as grounded.
 
 ## What I would do next
 
-Add reporting period and geography metadata to every passage and filter on them before ranking; add answer type checks for "which state" and "which metro" questions; add a second SFR REIT and a mortgage lender so wrong entity questions become realistic; grow the test set to a few hundred questions written by someone other than the builder; and, with a small budget, run the hosted adapter on the same split to measure how much a strong model helps on the reader errors while keeping the anchor and scope checks as a guard.
+Match a quarter and its year as a pair, so "the third quarter of 2025" cannot be satisfied by "third" from one period and "2025" from another; add geography metadata to every passage and filter on it before ranking; add answer type checks for "which state" and "which metro" questions; add a second SFR REIT and a mortgage lender so wrong entity questions become realistic; grow the test set to a few hundred questions written by someone other than the builder; and, with a small budget, run the hosted adapter on the same split to measure how much a strong model helps on the reader errors while keeping the anchor and scope checks as a guard.
 
 ## Process notes
 
+* During the reporting period fix, held out results for an alternative "As of" rule (ignore every "As of" date) were seen before the choice between it and the status date rule was final. The two rules were identical on dev, and the status date rule was kept on principle; the blanket rule scored 0.637 end to end on test against 0.648 for the status date rule.
 * The test split was looked at once, after the first end to end run, which exposed generic bugs (bullets not split into sentences, "Q1" tokenized as "q" and "1", "U.S." treated as a name). After those fixes every choice, including the configuration and thresholds, was made on dev only.
 * One test question is ambiguous (enterprise funding is $8.5 trillion in older FHFA reports and $8.7 trillion in the gold span); it is scored as wrong and kept.
 * EDGAR refused the build machine with HTTP 403 despite a declared User-Agent; the downloader made one attempt and then used the same filing from the issuer's investor relations site.
