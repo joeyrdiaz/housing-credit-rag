@@ -1,4 +1,7 @@
 # Changelog
 
+## 0.2.0 (2026-12-16)
+- Reporting period anchors. Every passage now carries the reporting period of its source document as metadata, and the anchor check matches years, quarters, and months in a question against that reporting period or against the passage text after publication stamp dates are removed ("For Immediate Release", "Released", "Published", "Updated", "current as of", and "As of" dates that introduce a pending status). Document titles are no longer read for period anchors, so a release month or an edition year in a title does not count. On the held out test split, wrong period refusals rose from 4 of 7 to 6 of 7 and correct refusals from 0.62 to 0.71, while false refusals rose from 0.01 to 0.04 and answer accuracy stayed at 0.63. Six period tests were added.
+
 ## 0.1.0 (2026-12-01)
 - First release: polite scripted downloads of 13 public FHFA, Census, CRS, CFPB, and SEC documents with a manifest; PDF and HTML cleaning and overlapping passages; BM25, TF-IDF, dense, and hybrid retrieval; an extractive answerer with citations, a support threshold, and an anchor check for refusals; a local flan-t5-base generator and an off by default hosted LLM adapter; 151 hand written questions with gold spans and labeled unanswerable types; dev and test split, configuration grid, threshold tuning, ablations, bootstrap intervals, error analysis; hosted LLM cost estimate; memo, figures, tests on a synthetic corpus, and CI.
