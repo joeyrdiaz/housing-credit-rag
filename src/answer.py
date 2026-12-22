@@ -15,6 +15,7 @@ import urllib.request
 from dataclasses import dataclass, field
 
 from .ingest import split_sentences
+from .period import is_period_anchor, passage_period_terms
 from .text import anchors, raw_tokens, tokens, _stem
 
 REFUSAL_TEXT = "I can't answer that from the indexed sources."
@@ -86,10 +87,14 @@ class ExtractiveAnswerer:
             sents = split_sentences(p["text"])
             for j, s in enumerate(sents):
                 if self.gate_scope == "local":
-                    local = htoks_raw | _stemmed_set(s) | (_stemmed_set(sents[j - 1]) if j else set())
-                    missing = {a for a in need if a not in local}
+                    scope = s + " " + (sents[j - 1] if j else "")
+                    names = htoks_raw | _stemmed_set(scope)
                 else:
-                    missing = {a for a in need if a not in ptoks}
+                    scope = p["text"]
+                    names = ptoks
+                periods = passage_period_terms(p, scope)
+                missing = {a for a in need
+                           if a not in (periods if is_period_anchor(a) else names)}
                 stoks = set(tokens(s)) | htoks
                 spre = _prefixes(stoks)
                 hit = {t for t in q_toks if t in stoks or (t.isalpha() and len(t) >= 5 and t[:5] in spre)}

@@ -10,6 +10,7 @@ import unicodedata
 
 from . import config as C
 from .download_data import raw_path
+from .period import reporting_period
 
 _WS = re.compile(r"\s+")
 # split after . ? ! followed by space and a capital, digit, or quote; keeps "U.S." and "1.5%" intact
@@ -109,7 +110,8 @@ def build_chunks(docs):
                 if len(ch.split()) < 8:
                     continue
                 out.append(dict(chunk_id=f"{d['doc_id']}#{k:04d}", doc_id=d["doc_id"], page=page_no if d.get("pages") else None,
-                                publisher=d["publisher"], title=d["title"], text=ch))
+                                publisher=d["publisher"], title=d["title"],
+                                reporting_period=reporting_period(d["doc_id"], d["title"]), text=ch))
                 k += 1
     return out
 

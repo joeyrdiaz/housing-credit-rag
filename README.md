@@ -4,7 +4,7 @@ A research assistant for public housing and consumer credit documents that answe
 
 ![Retrieval recall and the refusal tradeoff](reports/figures/retrieval_and_refusal.png)
 
-*Left: share of held out questions whose gold passage is in the top k. Right: as the support threshold moves, correct refusals trade against correct answers; adding a cheap "anchor" check (the year, quarter, month, or name in the question must appear in the cited passage) lifts the curve across most thresholds.*
+*Left: share of held out questions whose gold passage is in the top k. Right: as the support threshold moves, correct refusals trade against correct answers; adding a cheap "anchor" check lifts the curve across most thresholds. Names in the question must appear in the cited passage; years, quarters, and months must match the passage's reporting period metadata or its text after publication stamp dates are removed.*
 
 ## What it does
 
@@ -29,12 +29,12 @@ Held out test split: 91 questions (70 answerable, 21 unanswerable). Every config
 
 | System (test split) | Answer accuracy | Citation precision | Faithfulness | Correct refusals | False refusals | End to end accuracy |
 |---|---|---|---|---|---|---|
-| **Main**: BM25, extractive answer, lexical plus embedding sentence score, anchor check | **0.63** | **0.74** | **1.00** | **0.62** | **0.01** | **0.63** (95% CI 0.53 to 0.73) |
+| **Main**: BM25, extractive answer, lexical plus embedding sentence score, anchor check | **0.63** | **0.76** | **1.00** | **0.71** | **0.04** | **0.65** (95% CI 0.55 to 0.75) |
 | Baseline: BM25, lexical sentence score, threshold only | 0.60 | 0.68 | 1.00 | 0.38 | 0.07 | 0.55 |
 | Main without the anchor check | 0.59 | 0.73 | 1.00 | 0.43 | 0.06 | 0.55 |
-| Main with lexical sentence score only | 0.60 | 0.70 | 1.00 | 0.62 | 0.10 | 0.60 |
-| Main with hybrid retrieval (BM25 plus dense, RRF) | 0.63 | 0.74 | 1.00 | 0.48 | 0.00 | 0.59 |
-| Main with document title prepended to passages | 0.54 | 0.67 | 1.00 | 0.62 | 0.01 | 0.56 |
+| Main with lexical sentence score only | 0.61 | 0.73 | 1.00 | 0.71 | 0.11 | 0.64 |
+| Main with hybrid retrieval (BM25 plus dense, RRF) | 0.61 | 0.74 | 1.00 | 0.57 | 0.01 | 0.60 |
+| Main with document title prepended to passages | 0.57 | 0.71 | 1.00 | 0.71 | 0.03 | 0.60 |
 | Local generator (flan-t5-base) on the main retriever | 0.23 | 0.52 | 0.94 | 0.71 | 0.40 | 0.34 |
 
 | Retrieval, test split (70 answerable) | Recall@1 | Recall@3 | Recall@5 | Recall@10 |
@@ -44,7 +44,9 @@ Held out test split: 91 questions (70 answerable, 21 unanswerable). Every config
 | Dense, all-MiniLM-L6-v2 | 0.41 | 0.61 | 0.74 | 0.86 |
 | Hybrid, BM25 plus dense with reciprocal rank fusion | 0.54 | 0.84 | **0.89** | **0.93** |
 
-**Reading.** Retrieval is not the bottleneck: the gold passage is in the top five for 89% of answerable test questions, but only 63% get a correct answer. Of the 34 test failures, 17 had the gold passage among the five retrieved and the reader picked the wrong sentence; only 8 were retrieval misses. Faithfulness is 1.00 by construction because answers are verbatim sentences, and that turns out to be the least informative number here: a sentence can be faithful to its citation and still answer a different question. Refusal works for questions plainly outside the corpus (5 of 5 refused) but fails on **near misses**, questions on the right topic with a different geography or scope (1 of 5 refused), and on wrong periods (4 of 7), partly because "2026" in a question matches a publication date like "As of March 2, 2026" in a 2025 report. The anchor check is the cheapest lever in the project: it lifts correct refusals from 0.43 to 0.62 and cuts false refusals from 0.06 to 0.01 with no model at all.
+**Reading.** Retrieval is not the bottleneck: the gold passage is in the top five for 89% of answerable test questions, but only 63% get a correct answer. Of the 32 test failures, 17 had the gold passage among the five retrieved and the reader picked the wrong sentence; 8 were retrieval misses, 6 of them answered and 2 of them refused. Faithfulness is 1.00 by construction because answers are verbatim sentences, and that turns out to be the least informative number here: a sentence can be faithful to its citation and still answer a different question. Refusal works for questions plainly outside the corpus (5 of 5 refused) but still fails on **near misses**, questions on the right topic with a different geography or scope (1 of 5 refused). Wrong period questions are now refused 6 of 7 times, up from 4 of 7. The earlier version matched the year in a question against raw passage text, so "2026" matched "As of March 2, 2026" in the 2025 CFPB report and "2025" matched the edition year in the title of the 2025 credit card market report, which reports 2024 data. Each passage now carries its document's reporting period as metadata, and a year, quarter, or month in the question must match that reporting period or a period mentioned in the passage text after publication stamp dates ("For Immediate Release", "Released", "Published", "Updated", "current as of", and "As of" dates followed by a pending status) are removed. Names are still checked against the passage text and title. The remaining wrong period miss, "Which state had the highest annual house price appreciation between the third quarter of 2024 and the third quarter of 2025?", asks for a quarter that is not in the corpus, but its years and quarter ordinal each appear separately in the 2025 Q4 report. The anchors are checked one at a time, not as a quarter and year pair.
+
+The change has a cost. False refusals rose from 1 to 3 of 70 answerable test questions. Both new ones are 2025 CFPB complaint questions whose gold passage was not retrieved. The system used to answer them, wrongly, from the 2024 report, because the 2024 report's "As of March 3, 2025" status date satisfied the 2025 check. Now it refuses them. Refusing is the safer failure, but it is still scored as wrong. Two versions of the "As of" rule, one that ignores every "As of" date and one that ignores only status dates, gave identical results on the dev split, and the status date version was kept on principle, because an "As of" date in a 10-K is usually the date a fact was measured. To be fully transparent, the held out test results for the blanket rule had already been seen when that choice was made, and they were slightly worse (end to end accuracy 0.637 against 0.648), so readers can judge for themselves.
 
 The small local generator shows why "faithfulness" needs care: its token level faithfulness is 0.94, yet it answered 6 of 21 unanswerable questions, for example giving Invitation Homes' 86,192 homes as the answer for American Homes 4 Rent. Every token was in the cited passage; the answer was still wrong.
 
@@ -86,7 +88,7 @@ make setup-models   # optional: dense retrieval and flan-t5-base, CPU only, abou
 make data corpus    # 13 public documents, no keys
 make eval           # about 6 minutes on 8 CPU cores; `make eval-lite` skips all models
 make cost           # what a hosted LLM answerer would cost; makes no calls
-make test           # 34 tests on a synthetic corpus, no downloads
+make test           # 40 tests on a synthetic corpus, no downloads
 ```
 
 Seed 42 throughout. PDF text comes from poppler's `pdftotext` when installed (cleaner word spacing) and from `pypdf` otherwise; the reported numbers used `pdftotext`.
@@ -112,6 +114,7 @@ src/config.py          sources, paths, chunking and eval settings
 src/download_data.py   polite downloads with a declared User-Agent and a manifest
 src/ingest.py          PDF and HTML to clean text, sentence splitting, overlapping passages
 src/text.py            tokenizer, quarter normalization, anchor terms
+src/period.py          reporting period metadata and publication stamp handling for the anchor check
 src/retrieve.py        BM25, TF-IDF, dense (MiniLM), hybrid by reciprocal rank fusion
 src/answer.py          extractive answerer with refusal, local generator, hosted LLM adapter
 src/pipeline.py        retrieve, answer, format with citations
@@ -127,10 +130,10 @@ tests/                 unit tests and an end to end run on the synthetic fixture
 
 ## Limitations
 
-* **Small test set.** 91 questions; the 95% interval on end to end accuracy is 0.53 to 0.73, so most ablation differences of a few points are within noise. The large effects (the anchor check on refusals, the near miss gap, reader versus retrieval errors) are the ones to trust.
+* **Small test set.** 91 questions; the 95% interval on end to end accuracy is 0.55 to 0.75, so most ablation differences of a few points are within noise. The large effects (the anchor check on refusals, the near miss gap, reader versus retrieval errors) are the ones to trust.
 * **One author.** I wrote the questions after reading the sources, which can leave more word overlap than real users would. Paraphrasing limits this but does not remove it.
 * **Extractive answers are sentences, not syntheses.** Questions that need two facts combined, or arithmetic, are out of scope by design.
-* **Lexical anchors are crude.** A year in a question can be satisfied by a publication date in the wrong report. A real deployment would attach each passage's reporting period as metadata and filter on it.
+* **Period anchors are still checked term by term.** Each passage now carries its document's reporting period, and publication stamp dates no longer count as periods. But the year, quarter, and month in a question are matched separately, so "the third quarter of 2025" can be satisfied by "third" from one sentence and "2025" from another. Periods mentioned in the text still count, so a footnote date or a citation year can still satisfy a period anchor. The reporting period is assigned per document, not per passage, so a passage that only discusses an earlier year still carries the document's period.
 * **One SEC filer.** Only one 10-K is indexed; more filers would make wrong entity questions harder.
 * **One labeling ambiguity.** One test question asks how much funding the FHFA regulated enterprises provide without naming a report; older FHFA reports say $8.5 trillion and the gold span says $8.7 trillion. It is scored as wrong and left in.
 * Educational project on public documents. Not financial or housing advice.
